@@ -34,26 +34,16 @@ class Settings(BaseSettings):
     # -- Resolved properties ------------------------------------------------
 
     @property
-    def resolved_model(self) -> str:
-        """Return the effective model name."""
-        if self.llm_model:
-            return self.llm_model
-        if self.gemini_api_key:
-            return "gemini-2.0-flash-lite"
-        return "gpt-4o-mini"
+    def resolved_model(self) -> str | None:
+        """Return the effective model name, or None if not configured."""
+        return self.llm_model
 
     @property
     def resolved_base_url(self) -> str | None:
-        """Return the effective API base URL."""
-        if self.llm_base_url:
-            return self.llm_base_url
-        if self.gemini_api_key:
-            return "https://generativelanguage.googleapis.com/v1beta/openai/"
-        return None
+        """Return the effective API base URL, or None if not configured."""
+        return self.llm_base_url
 
     @property
     def resolved_api_key(self) -> str | None:
-        """Return the effective API key."""
-        if self.openai_api_key:
-            return self.openai_api_key
-        return self.gemini_api_key
+        """Return the effective API key, or None if not configured."""
+        return self.openai_api_key or self.gemini_api_key

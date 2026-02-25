@@ -136,10 +136,21 @@ def build_attack_graph(
     if settings is None:
         settings = Settings()
 
-    # CLI overrides > Settings > auto-detect
+    # CLI overrides > Settings
     effective_model = model or settings.resolved_model
     effective_url = base_url or settings.resolved_base_url
     effective_key = api_key or settings.resolved_api_key
+
+    if not effective_model:
+        raise RuntimeError(
+            "No model configured. Set LLM_MODEL in .env or pass --model."
+        )
+    if not effective_key and not effective_url:
+        raise RuntimeError(
+            "No API key or base URL configured.\n"
+            "Set OPENAI_API_KEY / GEMINI_API_KEY in .env, or pass --api-key / --base-url.\n"
+            "See .env.example for details."
+        )
 
     # Truncate
     if len(report_text) > settings.max_chars:
